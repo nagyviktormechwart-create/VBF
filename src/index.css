@@ -900,3 +900,18 @@ header.bg-chrome { transition: box-shadow var(--d2), background-color var(--d2);
 }
 .vn-segs-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .vn-seg:disabled { opacity: .45; cursor: not-allowed; }
+
+
+/* ==========================================================================
+   Telefon: az oldal ne legyen oldalra húzható (iOS Safari)
+   ========================================================================== */
+html, body { max-width: 100%; touch-action: pan-y pinch-zoom; overscroll-behavior-x: none; }   /* az oldal csak függőlegesen görgethető; a saját vízszintes görgetők (pl. helyiség-sáv) továbbra is működnek */
+@supports (overflow: clip) { html { overflow-x: clip; } main { overflow-x: clip; } }       /* animáció közbeni kilógás sem szélesítheti az oldalt */
+@supports not (overflow: clip) { html, body { overflow-x: hidden; } }                      /* régebbi Safari */
+/* iOS-en a dátum- és időmezők a saját szélességükkel kilóghatnak a kártyából */
+input[type='date'], input[type='time'], input[type='datetime-local'], input[type='month'] {
+  -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%;
+}
+.vn-choices > * { min-width: 0; max-width: 100%; }
+.vn-choice { width: 100%; }
+.vn-choice-t, .vn-choice-d { max-width: 100%; overflow-wrap: anywhere; }
